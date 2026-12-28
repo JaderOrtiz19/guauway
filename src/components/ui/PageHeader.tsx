@@ -1,26 +1,27 @@
 import type { ReactNode } from "react";
 
 interface PageHeaderProps {
-  eyebrow?: string;
+  kicker?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
 }
 
-export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
+export function PageHeader({ kicker, title, description, actions }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div className="space-y-1.5">
-        {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-wider text-guauway-primary-dark">
-            {eyebrow}
+    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0 space-y-1.5">
+        {kicker ? (
+          <p className="inline-flex items-center gap-2 text-sm font-medium text-terracota-oscuro">
+            <span className="h-px w-5 bg-terracota" aria-hidden="true" />
+            {kicker}
           </p>
         ) : null}
-        <h1 className="text-2xl font-bold tracking-tight text-guauway-ink sm:text-3xl">
+        <h1 className="text-display text-3xl font-semibold leading-[1.12] tracking-tight text-tinta sm:text-[2.6rem]">
           {title}
         </h1>
         {description ? (
-          <p className="max-w-2xl text-sm leading-relaxed text-guauway-muted sm:text-base">
+          <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-tinta-suave sm:text-base">
             {description}
           </p>
         ) : null}

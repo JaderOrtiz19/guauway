@@ -1,38 +1,68 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { MapLoader } from "@/components/mapa/MapLoader";
+import { MAPA_CENTRO } from "@/lib/constants";
+import { crearClienteServidor } from "@/lib/supabase/server";
+import {
+  obtenerMascotaPorId,
+  obtenerMascotasCercanas,
+} from "@/lib/supabase/queries";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { MAPA_CENTRO, MAPA_ZOOM, PALETA } from "@/lib/constants";
+import { Cargando } from "@/components/ui/Cargando";
+import { MapaExplorador } from "@/components/mapa/MapaExplorador";
+import { DetalleMascotaUrl } from "@/components/mascotas/DetalleMascotaUrl";
 
 export const metadata: Metadata = {
-  title: "Mapa",
-  description: "Explora en el mapa los reportes de mascotas perdidas y encontradas de GuauWay.",
+  title: "Mapa de reportes",
+  description:
+    "Explora mascotas perdidas y encontradas geolocalizadas en Santa Marta y alrededores.",
 };
 
-export default function PaginaMapa() {
+async function ContenidoMapa({
+  searchParams,
+}: Pick<PageProps<"/mapa">, "searchParams">) {
+  const params = await searchParams;
+  const idDetalle = Array.isArray(params.mascota) ? params.mascota[0] : params.mascota;
+  const cliente = await crearClienteServidor();
+
+  const [{ data: sesion }, mascotas] = await Promise.all([
+    cliente.auth.getUser(),
+    obtenerMascotasCercanas(cliente, {
+      lat: MAPA_CENTRO.lat,
+      lng: MAPA_CENTRO.lng,
+      radioKm: 50,
+      limite: 100,
+    }),
+  ]);
+
+  const mascotaDetalle = idDetalle
+    ? (mascotas.find((m) => m.id === idDetalle) ??
+      (await obtenerMascotaPorId(cliente, idDetalle).catch(() => null)))
+    : null;
+
+  return (
+    <>
+      <MapaExplorador mascotas={mascotas} usuarioId={sesion.user?.id ?? null} />
+      <Suspense fallback={null}>
+        <DetalleMascotaUrl
+          mascota={mascotaDetalle}
+          usuarioId={sesion.user?.id ?? null}
+        />
+      </Suspense>
+    </>
+  );
+}
+
+export default function PaginaMapa({ searchParams }: PageProps<"/mapa">) {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Geolocalización con PostGIS"
+        kicker="Explora por cercanía"
         title="Mapa de GuauWay"
-        description="Explora los reportes por cercanía sobre OpenStreetMap. Los marcadores se cargarán desde las consultas PostGIS en la siguiente fase."
+        description="Toca un marcador para ver la foto y el lugar del reporte, o filtra por estado, especie y urgencia."
       />
-
-      <MapLoader centro={MAPA_CENTRO} zoom={MAPA_ZOOM} puntos={[]} />
-
-      <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs font-medium text-guauway-ink">
-        <span className="flex items-center gap-2">
-          <span className="size-3 rounded-full" style={{ backgroundColor: PALETA.urgente }} />
-          Perdida / urgente
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="size-3 rounded-full" style={{ backgroundColor: PALETA.encontrado }} />
-          Encontrada
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="size-3 rounded-full" style={{ backgroundColor: PALETA.primario }} />
-          Reporte activo
-        </span>
-      </div>
+      <Suspense fallback={<Cargando texto="Cargando el mapa de reportes…" className="min-h-96" />}>
+        <ContenidoMapa searchParams={searchParams} />
+      </Suspense>
     </div>
   );
 }

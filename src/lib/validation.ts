@@ -33,3 +33,48 @@ export const esquemaPerfil = z
   .strict();
 
 export type DatosPerfil = z.infer<typeof esquemaPerfil>;
+
+export const esquemaInicioSesion = z.object({
+  email: z.string().trim().email("Escribe un correo válido"),
+  password: z.string().min(6, "La contraseña tiene al menos 6 caracteres"),
+});
+
+export const esquemaRegistro = z
+  .object({
+    nombre: z.string().trim().min(2, "Escribe tu nombre").max(100),
+    email: z.string().trim().email("Escribe un correo válido"),
+    password: z.string().min(6, "Usa al menos 6 caracteres"),
+  })
+  .strict();
+
+export const esquemaRecuperacion = z.object({
+  email: z.string().trim().email("Escribe un correo válido"),
+});
+
+export const esquemaNuevaClave = z
+  .object({
+    password: z.string().min(6, "Usa al menos 6 caracteres"),
+    confirmacion: z.string(),
+  })
+  .refine((datos) => datos.password === datos.confirmacion, {
+    message: "Las contraseñas no coinciden",
+    path: ["confirmacion"],
+  });
+
+export const esquemaMensajeContacto = z
+  .object({
+    descripcion: z
+      .string()
+      .trim()
+      .min(10, "Escribe un mensaje de al menos 10 caracteres")
+      .max(2000),
+    contacto: z
+      .string()
+      .trim()
+      .max(120, "Tu teléfono o correo es demasiado largo")
+      .optional()
+      .or(z.literal("")),
+  })
+  .strict();
+
+export type DatosMensajeContacto = z.infer<typeof esquemaMensajeContacto>;

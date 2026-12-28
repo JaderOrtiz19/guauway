@@ -34,6 +34,8 @@ export type Database = {
           | "edad"
           | "sexo"
           | "urgente"
+          | "resuelta"
+          | "resuelta_en"
           | "foto_url"
           | "fecha_reporte"
           | "created_at"
@@ -43,7 +45,10 @@ export type Database = {
       >;
       reportes: Table<
         Reporte,
-        Opcional<Reporte, "id" | "estado" | "created_at" | "updated_at">,
+        Opcional<
+          Reporte,
+          "id" | "contacto" | "estado" | "created_at" | "updated_at"
+        >,
         Partial<Reporte>
       >;
       notificaciones: Table<
@@ -82,8 +87,19 @@ export type Database = {
           tipo?: string | null;
           especie?: string | null;
           limite?: number;
+          busqueda?: string | null;
+          solo_urgentes?: boolean;
+          incluir_resueltas?: boolean;
         };
         Returns: MascotaCercana[];
+      };
+      obtener_mascota: {
+        Args: { p_id: string };
+        Returns: MascotaCercana[];
+      };
+      marcar_mascota_reunida: {
+        Args: { p_mascota_id: string };
+        Returns: boolean;
       };
     };
     Enums: Record<string, never>;

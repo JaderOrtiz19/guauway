@@ -1,7 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { APP_NAME } from "@/lib/constants";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { APP_NAME, PALETA } from "@/lib/constants";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces",
+  axes: ["SOFT", "WONK"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -18,12 +32,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#1e88e5",
+  themeColor: PALETA.arena,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className="h-full antialiased">
+    <html lang="es" className={`h-full antialiased ${fraunces.variable} ${jakarta.variable}`}>
       <body className="min-h-full flex flex-col">
         <AppShell>{children}</AppShell>
       </body>

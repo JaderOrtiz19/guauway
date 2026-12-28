@@ -1,40 +1,74 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, UserRound } from "lucide-react";
+import { redirect } from "next/navigation";
 import { RUTAS } from "@/lib/constants";
+import { crearClienteServidor } from "@/lib/supabase/server";
+import {
+  obtenerMensajesRecibidos,
+  obtenerMisMascotas,
+  obtenerNotificaciones,
+  obtenerPerfil,
+} from "@/lib/supabase/queries";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Cargando } from "@/components/ui/Cargando";
+import { PanelPerfil } from "@/components/perfil/PanelPerfil";
 
 export const metadata: Metadata = {
   title: "Mi perfil",
-  description: "Administra tu cuenta y tus reportes en GuauWay.",
+  description: "Gestiona tus reportes, mensajes, notificaciones y datos de cuenta.",
 };
+
+async function ContenidoPerfil() {
+  const supabase = await crearClienteServidor();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect(`${RUTAS.login}?next=${encodeURIComponent(RUTAS.perfil)}`);
+  }
+
+  const [perfil, mascotas, notificaciones] = await Promise.all([
+    obtenerPerfil(supabase, user.id),
+    obtenerMisMascotas(supabase, user.id),
+    obtenerNotificaciones(supabase, user.id),
+  ]);
+
+  const mensajes = await obtenerMensajesRecibidos(
+    supabase,
+    mascotas.map((m) => m.id),
+  );
+
+  return (
+    <PanelPerfil
+      perfil={
+        perfil ?? {
+          id: user.id,
+          nombre: user.user_metadata?.nombre || user.email?.split("@")[0] || "Usuario GuauWay",
+          telefono: null,
+          direccion: null,
+          avatar_url: null,
+          created_at: user.created_at,
+          updated_at: user.created_at,
+        }
+      }
+      email={user.email ?? ""}
+      mascotas={mascotas}
+      notificaciones={notificaciones}
+      mensajes={mensajes}
+    />
+  );
+}
 
 export default function PaginaPerfil() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
-        eyebrow="Tu espacio"
+        kicker="Tu espacio"
         title="Mi perfil"
-        description="Aquí podrás editar tus datos, avatar y revisar los reportes que has publicado."
+        description="Sigue tus publicaciones, responde mensajes privados y mantén tus datos al día."
       />
-
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-        <span className="flex size-16 items-center justify-center rounded-full bg-guauway-primary-soft text-guauway-primary-dark">
-          <UserRound className="size-8" aria-hidden="true" />
-        </span>
-        <h2 className="text-lg font-semibold text-guauway-ink">Inicia sesión en GuauWay</h2>
-        <p className="max-w-md text-sm text-guauway-muted">
-          Tu perfil y tus reportes estarán disponibles cuando accedas con tu cuenta. El panel
-          completo de perfil llega en la siguiente fase.
-        </p>
-        <Link
-          href={RUTAS.login}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-guauway-primary px-5 text-sm font-semibold text-white hover:bg-guauway-primary-dark"
-        >
-          Ir a iniciar sesión
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
-      </div>
+      <Suspense fallback={<Cargando texto="Cargando tu perfil…" />}>
+        <ContenidoPerfil />
+      </Suspense>
     </div>
   );
 }

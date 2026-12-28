@@ -1,30 +1,30 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ListadoMascotas } from "@/components/mascotas/ListadoMascotas";
+import { RUTAS } from "@/lib/constants";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { RejillaCargando } from "@/components/ui/Cargando";
+import { ExplorarMascotas } from "@/components/mascotas/ExplorarMascotas";
 
 export const metadata: Metadata = {
   title: "Mascotas encontradas",
-  description: "Revisa las mascotas encontradas reportadas por la comunidad en GuauWay.",
+  description:
+    "Revisa mascotas encontradas recientemente y comprueba si alguna pertenece a tu familia.",
 };
 
-export default function PaginaEncontrados() {
+export default function PaginaEncontrados({ searchParams }: PageProps<"/encontrados">) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
-        eyebrow="Comunidad"
+        kicker="Hallazgos recientes"
         title="Mascotas encontradas"
-        description="Si reconoces a alguna mascota, contacta a quien publicó el reporte para ayudarla a volver a casa."
+        description="Si reconoces a alguna, envía un mensaje privado con detalles que ayuden a confirmar que es tuya."
       />
-
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-guauway-muted" role="status">
-            Cargando reportes de GuauWay…
-          </div>
-        }
-      >
-        <ListadoMascotas estado="encontrada" />
+      <Suspense fallback={<RejillaCargando />}>
+        <ExplorarMascotas
+          searchParams={searchParams}
+          estado="encontrada"
+          action={RUTAS.encontrados}
+        />
       </Suspense>
     </div>
   );

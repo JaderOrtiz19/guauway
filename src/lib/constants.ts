@@ -28,7 +28,7 @@ export const ESTADOS: { value: EstadoMascota; label: string }[] = [
   { value: "encontrada", label: "Encontrada" },
 ];
 
-export const DISTANCIAS_KM = [1, 5, 10] as const;
+export const DISTANCIAS_KM = [1, 5, 10, 25, 50] as const;
 export const RADIOS_REFUGIO_KM = [5, 10, 20] as const;
 export const SERVICIOS_REFUGIO = [
   "Adopción",
@@ -37,17 +37,21 @@ export const SERVICIOS_REFUGIO = [
   "Donaciones",
 ] as const;
 
+/** Sistema de diseño editorial cálido de GuauWay (fuente de verdad en AGENTS.md). */
 export const PALETA = {
-  primario: "#1e88e5",
-  primarioOscuro: "#1565c0",
-  primarioClaro: "#e3f2fd",
-  encontrado: "#2e7d32",
-  urgente: "#c62828",
-  urgenteClaro: "#d32f2f",
-  refugio: "#f57c00",
-  superficie: "#f8f9fa",
-  texto: "#334155",
-  textoSecundario: "#64748b",
+  arena: "#FAF7F2",
+  papel: "#FFFFFF",
+  borde: "#EAE4DC",
+  tinta: "#1C1917",
+  tintaSuave: "#6B625A",
+  terracota: "#E85D3F",
+  terracotaOscuro: "#C4472C",
+  terracotaSuave: "#FCECE7",
+  bosque: "#1E6B52",
+  bosqueSuave: "#E6F2ED",
+  ambar: "#D97706",
+  ambarSuave: "#FDF3E3",
+  arenaOscuro: "#F1EAE0",
 } as const;
 
 export const RUTAS = {

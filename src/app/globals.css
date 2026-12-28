@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-guauway-primary: #1e88e5;
-  --color-guauway-primary-dark: #1565c0;
-  --color-guauway-primary-soft: #e3f2fd;
-  --color-guauway-found: #2e7d32;
-  --color-guauway-urgent: #c62828;
-  --color-guauway-urgent-bright: #d32f2f;
-  --color-guauway-shelter: #f57c00;
-  --color-guauway-surface: #f8f9fa;
-  --color-guauway-ink: #334155;
-  --color-guauway-muted: #64748b;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Paleta editorial cálida de GuauWay */
+  --color-arena: #FAF7F2;
+  --color-papel: #FFFFFF;
+  --color-borde: #EAE4DC;
+  --color-tinta: #1C1917;
+  --color-tinta-suave: #6B625A;
+  --color-terracota: #E85D3F;
+  --color-terracota-oscuro: #C4472C;
+  --color-terracota-suave: #FCECE7;
+  --color-bosque: #1E6B52;
+  --color-bosque-suave: #E6F2ED;
+  --color-ambar: #D97706;
+  --color-ambar-suave: #FDF3E3;
+  --color-arena-oscuro: #F1EAE0;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
 :root {
@@ -20,24 +26,143 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--color-arena);
 }
 
 body {
-  background-color: var(--color-guauway-surface);
-  color: var(--color-guauway-ink);
+  background-color: var(--color-arena);
+  color: var(--color-tinta);
   font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-guauway-primary-dark);
+  outline: 2px solid var(--color-terracota-oscuro);
   outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-terracota-suave);
+  color: var(--color-tinta);
 }
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Leaflet en capas por debajo de la barra inferior fija y de los modales */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.text-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+  text-wrap: balance;
+}
+
+.tarjeta {
+  background-color: var(--color-papel);
+  border: 1px solid var(--color-borde);
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03), 0 8px 24px -20px rgba(28, 25, 23, 0.25);
+}
+
+.campo {
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-papel);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--color-tinta);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.campo::placeholder {
+  color: #9A9087;
+}
+
+.campo:hover {
+  border-color: #D6CBC0;
+}
+
+.campo:focus {
+  border-color: var(--color-terracota);
+  box-shadow: 0 0 0 3px var(--color-terracota-suave);
+  outline: none;
+}
+
+.boton-primario {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background-color: var(--color-terracota);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.boton-primario:hover:not(:disabled) {
+  background-color: var(--color-terracota-oscuro);
+  box-shadow: 0 6px 18px -10px rgba(196, 71, 44, 0.7);
+}
+
+.boton-primario:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.boton-primario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-papel);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-tinta);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.boton-secundario:hover:not(:disabled) {
+  border-color: #D6CBC0;
+  background-color: var(--color-arena-oscuro);
+}
+
+.boton-secundario:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.boton-secundario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Leaflet: por debajo de la barra inferior fija y de los modales */
 .guauway-map,
 .guauway-map .leaflet-pane,
 .guauway-map .leaflet-control {
@@ -47,4 +172,77 @@ body {
 .guauway-map .leaflet-top,
 .guauway-map .leaflet-bottom {
   z-index: 10;
+}
+
+.guauway-map .leaflet-container {
+  background-color: var(--color-arena-oscuro);
+  font-family: var(--font-sans);
+}
+
+.guauway-pin {
+  background: transparent;
+  border: 0;
+}
+
+.guauway-pin-halo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+  color: #FFFFFF;
+  transition: transform 180ms ease;
+}
+
+.guauway-pin--activo .guauway-pin-halo {
+  transform: scale(1.16);
+}
+
+.guauway-pin--urgente .guauway-pin-halo {
+  animation: guauway-pulso 2.4s ease-out infinite;
+}
+
+@keyframes guauway-pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 93, 63, 0.5), 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(232, 93, 63, 0), 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 93, 63, 0), 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+  }
+}
+
+.guauway-hoja {
+  overscroll-behavior: contain;
+  animation: guauway-subir 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes guauway-subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

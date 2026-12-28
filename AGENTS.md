@@ -34,7 +34,12 @@ Plataforma de mascotas perdidas y encontradas, construida con **Next.js App Rout
 - Pensar primero en celular: navegación inferior fija (Inicio, Perdidos, Mapa, Publicar, Perfil), áreas táctiles ≥ 44px, safe-area insets (`env(safe-area-inset-bottom)`), modales tipo bottom-sheet y scroll interno fluido.
 - En escritorio (`md:` / `lg:`), la misma navegación se transforma en barra superior + layout con sidebar de filtros y grillas amplias; sin degradar la experiencia móvil.
 - Usar `viewport-fit=cover`, tipografía legible, estados de carga/vacío/error y feedback accesible (contraste AA, etiquetas ARIA, foco visible).
-- Paleta modernizada de GuauWay: azul primario `#1e88e5` / `#1565c0`, acento azul claro `#e3f2fd`, verde encontrado `#2e7d32`, rojo urgente `#c62828`/`#d32f2f`, ámbar refugios/puzzle `#f57c00`, neutros `#f8f9fa`, `#334155`, `#64748b`; fuente `Inter`.
+- **Sistema de diseño editorial cálido** (fuente de verdad: `src/app/globals.css` y `src/lib/constants.ts` → `PALETA`):
+  - Fondo arena `#FAF7F2`, tarjetas blancas `#FFFFFF` con borde `#EAE4DC`, tinta `#1C1917` y tinta suave `#6B625A`.
+  - Terracota `#E85D3F` (CTAs y estado Perdida), verde bosque `#1E6B52` (Encontrada / Reunida), ámbar `#D97706` (Urgente).
+  - Tipografía con `next/font/google`: **Fraunces** (`SOFT`, `WONK`) para títulos (`.text-display`) y **Plus Jakarta Sans** para interfaz.
+  - Primitivas reutilizables: `.tarjeta`, `.campo`, `.boton-primario`, `.boton-secundario`, `.pb-safe`, `.pt-safe`.
+  - Fotografía protagonista en tarjetas (4:3 / 4:5), badges flotantes, distancia y tiempo relativo, estados vacíos cuidados y micro-interacciones suaves (sin gradientes genéricos ni eyebrows en mayúsculas).
 
 ## Datos, seguridad y almacenamiento (obligatorio)
 

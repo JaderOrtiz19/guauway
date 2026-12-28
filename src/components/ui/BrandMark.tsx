@@ -6,15 +6,15 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <Link
       href={RUTAS.inicio}
-      className="inline-flex items-center gap-2.5 rounded-xl text-guauway-ink transition-colors hover:text-guauway-primary-dark"
+      className="inline-flex items-center gap-2.5 rounded-xl text-tinta transition-opacity hover:opacity-80"
       aria-label={`${APP_NAME} — Inicio`}
     >
-      <span className="flex size-10 items-center justify-center rounded-xl bg-guauway-primary text-white shadow-sm">
-        <PawPrint className="size-5" aria-hidden="true" />
+      <span className="flex size-10 items-center justify-center rounded-2xl rounded-br-md bg-terracota text-white shadow-[0_4px_12px_-4px_rgba(232,93,63,0.65)]">
+        <PawPrint className="size-5" strokeWidth={2.2} aria-hidden="true" />
       </span>
       {!compact && (
-        <span className="text-xl font-bold tracking-tight">
-          Guau<span className="text-guauway-primary">Way</span>
+        <span className="text-display text-[1.35rem] font-semibold leading-none tracking-tight">
+          Guau<span className="text-terracota">Way</span>
         </span>
       )}
     </Link>

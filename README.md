@@ -5,7 +5,7 @@ Plataforma colaborativa de mascotas perdidas y encontradas construida con **Next
 ## Requisitos
 
 - Node.js 22 o superior
-- Un proyecto de Supabase con la migración `supabase/migrations/20261227_phase1_guauway.sql` aplicada
+- Un proyecto de Supabase con las migraciones `supabase/migrations/20261227_phase1_guauway.sql` y `supabase/migrations/20261228_phase2_guauway.sql` aplicadas
 
 ## Configuración local
 
@@ -42,8 +42,8 @@ npm run build
 ## Estructura
 
 - `src/app/`: rutas App Router (`/`, `/perdidos`, `/encontrados`, `/mapa`, `/publicar`, `/perfil`, `/refugios`, `/recursos`, `/login`).
-- `src/components/`: UI por dominio (`layout/`, `ui/`, `mascotas/`, `mapa/`). El mapa de Leaflet se carga dinámicamente solo en cliente (`ssr: false`).
-- `src/lib/supabase/`: clientes SSR/browser, consultas tipadas y subida a Storage.
+- `src/components/`: UI por dominio (`layout/`, `ui/`, `mascotas/`, `mapa/`, `auth/`, `publicar/`, `perfil/`, `refugios/`). El mapa de Leaflet se carga dinámicamente solo en cliente (`ssr: false`).
+- `src/lib/supabase/`: clientes SSR/browser, consultas tipadas, Realtime y subida a Storage.
 - `src/types/`: tipos de dominio y del esquema de Supabase.
 - `src/proxy.ts`: refresco de sesión de Supabase (Next.js 16).
 - `supabase/migrations/`: migraciones SQL del proyecto.
