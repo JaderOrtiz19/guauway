@@ -1,0 +1,63 @@
+import type { Especie, EstadoMascota, Sexo } from "@/types/domain";
+
+export const APP_NAME = "GuauWay";
+
+/** Centro inicial del mapa: Santa Marta, Colombia (heredado de la experiencia inicial). */
+export const MAPA_CENTRO = { lat: 11.2408, lng: -74.199 } as const;
+export const MAPA_ZOOM = 13;
+
+export const BUCKETS = {
+  mascotas: "mascotas",
+  avatars: "avatars",
+} as const;
+
+export const ESPECIES: { value: Especie; label: string }[] = [
+  { value: "perro", label: "Perro" },
+  { value: "gato", label: "Gato" },
+  { value: "otro", label: "Otro" },
+];
+
+export const SEXOS: { value: Sexo; label: string }[] = [
+  { value: "macho", label: "Macho" },
+  { value: "hembra", label: "Hembra" },
+  { value: "desconocido", label: "No especificado" },
+];
+
+export const ESTADOS: { value: EstadoMascota; label: string }[] = [
+  { value: "perdida", label: "Perdida" },
+  { value: "encontrada", label: "Encontrada" },
+];
+
+export const DISTANCIAS_KM = [1, 5, 10] as const;
+export const RADIOS_REFUGIO_KM = [5, 10, 20] as const;
+export const SERVICIOS_REFUGIO = [
+  "Adopción",
+  "Veterinario",
+  "Hospedaje temporal",
+  "Donaciones",
+] as const;
+
+export const PALETA = {
+  primario: "#1e88e5",
+  primarioOscuro: "#1565c0",
+  primarioClaro: "#e3f2fd",
+  encontrado: "#2e7d32",
+  urgente: "#c62828",
+  urgenteClaro: "#d32f2f",
+  refugio: "#f57c00",
+  superficie: "#f8f9fa",
+  texto: "#334155",
+  textoSecundario: "#64748b",
+} as const;
+
+export const RUTAS = {
+  inicio: "/",
+  perdidos: "/perdidos",
+  encontrados: "/encontrados",
+  mapa: "/mapa",
+  publicar: "/publicar",
+  perfil: "/perfil",
+  refugios: "/refugios",
+  recursos: "/recursos",
+  login: "/login",
+} as const;
