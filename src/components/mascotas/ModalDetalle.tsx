@@ -22,6 +22,7 @@ import {
   formatearDistancia,
   formatearFechaRelativa,
 } from "@/lib/format";
+import { revalidarListadosMascotas } from "@/app/acciones";
 import { esquemaMensajeContacto } from "@/lib/validation";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import {
@@ -154,6 +155,7 @@ export function ModalDetalle({
         setError("Solo quien publicó el reporte puede marcarlo como reunida.");
         return;
       }
+      await revalidarListadosMascotas();
       onActualizado?.();
       router.refresh();
       cerrar();

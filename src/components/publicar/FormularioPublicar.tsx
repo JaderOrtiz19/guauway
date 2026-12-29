@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { ESPECIES, ESTADOS, MAPA_CENTRO, MAPA_ZOOM, RUTAS, SEXOS } from "@/lib/constants";
 import { esquemaReporteMascota } from "@/lib/validation";
+import { revalidarListadosMascotas } from "@/app/acciones";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { crearReporteMascota } from "@/lib/supabase/queries";
 import { subirFotoMascota } from "@/lib/supabase/storage";
@@ -112,6 +113,7 @@ export function FormularioPublicar({ userId }: { userId: string }) {
         ...validacion.data,
         foto_url: fotoUrl,
       });
+      await revalidarListadosMascotas();
       const lista = mascota.estado === "perdida" ? RUTAS.perdidos : RUTAS.encontrados;
       router.push(`${lista}?mascota=${mascota.id}`);
       router.refresh();

@@ -29,7 +29,6 @@ async function ContenidoMapa({
     obtenerMascotasCercanas(cliente, {
       lat: MAPA_CENTRO.lat,
       lng: MAPA_CENTRO.lng,
-      radioKm: 50,
       limite: 100,
     }),
   ]);

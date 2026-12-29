@@ -36,8 +36,9 @@ export async function ExplorarMascotas({
 }) {
   const params = await searchParams;
   const especie = esEspecie(texto(params, "especie"));
-  const distanciaCruda = Number(texto(params, "distancia") ?? "5");
-  const distanciaKm = [1, 5, 10, 25, 50].includes(distanciaCruda) ? distanciaCruda : 5;
+  const distanciaParam = texto(params, "distancia");
+  const distanciaCruda = distanciaParam ? Number(distanciaParam) : NaN;
+  const distanciaKm = [1, 5, 10, 25, 50].includes(distanciaCruda) ? distanciaCruda : undefined;
   const urgente = texto(params, "urgente") === "1";
   const q = texto(params, "q") ?? "";
   const idDetalle = texto(params, "mascota");
@@ -53,7 +54,7 @@ export async function ExplorarMascotas({
       especie,
       busqueda: q,
       soloUrgentes: urgente,
-      limite: 50,
+      limite: 100,
     }),
   ]);
 
@@ -76,7 +77,7 @@ export async function ExplorarMascotas({
         {mascotas.length === 0 ? (
           <EmptyState
             titulo="No encontramos reportes con estos filtros"
-            descripcion="Prueba ampliando la distancia o quitando algún filtro. Si aún no hay reportes, puedes publicar el primero."
+            descripcion="Prueba quitando algún filtro o ampliando la distancia. Si aún no hay reportes, puedes publicar el primero."
             accion={
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <Link
@@ -100,7 +101,7 @@ export async function ExplorarMascotas({
                 href={`${action}?${new URLSearchParams({
                   ...(q ? { q } : {}),
                   ...(especie ? { especie } : {}),
-                  ...(distanciaKm !== 5 ? { distancia: String(distanciaKm) } : {}),
+                  ...(distanciaKm ? { distancia: String(distanciaKm) } : {}),
                   ...(urgente ? { urgente: "1" } : {}),
                   mascota: mascota.id,
                 }).toString()}`}

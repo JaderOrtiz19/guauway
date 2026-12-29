@@ -34,10 +34,16 @@ export async function obtenerMascotasCercanas(
   cliente: Cliente,
   opciones: OpcionesCercanas,
 ): Promise<MascotaCercana[]> {
+  const radioKm = opciones.radioKm;
+  const radio_m =
+    typeof radioKm === "number" && Number.isFinite(radioKm) && radioKm > 0
+      ? Math.round(radioKm * 1000)
+      : null;
+
   const { data, error } = await cliente.rpc("buscar_mascotas_cercanas", {
     lat: opciones.lat,
     lng: opciones.lng,
-    radio_m: Math.round((opciones.radioKm ?? 5) * 1000),
+    radio_m,
     tipo: opciones.estado ?? null,
     especie: opciones.especie ?? null,
     limite: opciones.limite ?? 50,

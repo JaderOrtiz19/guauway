@@ -71,7 +71,6 @@ async function ReportesRecientes() {
     obtenerMascotasCercanas(cliente, {
       lat: MAPA_CENTRO.lat,
       lng: MAPA_CENTRO.lng,
-      radioKm: 50,
       limite: 6,
     }),
     cliente

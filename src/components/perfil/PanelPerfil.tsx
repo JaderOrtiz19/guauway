@@ -24,6 +24,7 @@ import {
   etiquetaEspecie,
   formatearFechaRelativa,
 } from "@/lib/format";
+import { revalidarListadosMascotas } from "@/app/acciones";
 import { esquemaPerfil } from "@/lib/validation";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import {
@@ -125,6 +126,7 @@ export function PanelPerfil({
     setAccionId(mascotaId);
     try {
       await marcarComoReunida(crearClienteNavegador(), mascotaId);
+      await revalidarListadosMascotas();
       router.refresh();
     } catch (motivo) {
       setError(motivo instanceof Error ? motivo.message : "No se pudo cerrar el reporte");
@@ -139,6 +141,7 @@ export function PanelPerfil({
     setAccionId(mascotaId);
     try {
       await eliminarMascota(crearClienteNavegador(), mascotaId);
+      await revalidarListadosMascotas();
       router.refresh();
     } catch (motivo) {
       setError(motivo instanceof Error ? motivo.message : "No se pudo eliminar el reporte");

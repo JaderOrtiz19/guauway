@@ -19,8 +19,8 @@ export function FiltrosExplorar({
   filtros: ParametrosExplorar;
   total: number;
 }) {
-  const distancia = filtros.distanciaKm ?? 5;
-  const hayFiltros = Boolean(filtros.especie || filtros.urgente || filtros.q || distancia !== 5);
+  const distancia = filtros.distanciaKm;
+  const hayFiltros = Boolean(filtros.especie || filtros.urgente || filtros.q || distancia);
 
   return (
     <form
@@ -83,9 +83,10 @@ export function FiltrosExplorar({
           <select
             id="filtro-distancia"
             name="distancia"
-            defaultValue={String(distancia)}
+            defaultValue={distancia ? String(distancia) : ""}
             className="campo"
           >
+            <option value="">Todas las distancias</option>
             {DISTANCIAS_KM.map((km) => (
               <option key={km} value={km}>
                 Hasta {km} km

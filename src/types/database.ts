@@ -83,7 +83,7 @@ export type Database = {
         Args: {
           lat: number;
           lng: number;
-          radio_m?: number;
+          radio_m?: number | null;
           tipo?: string | null;
           especie?: string | null;
           limite?: number;
