@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { House, Map, Plus, Search, UserRound } from "lucide-react";
 import { RUTAS } from "@/lib/constants";
 
@@ -14,43 +15,55 @@ const ITEMS = [
 
 export function BottomNav() {
   const pathname = usePathname();
+  const reducirMovimiento = useReducedMotion();
   const publicarActivo = pathname === RUTAS.publicar;
+
+  const esActivo = (href: string) =>
+    pathname === href || (href === RUTAS.perdidos && pathname === RUTAS.encontrados);
 
   return (
     <nav
       aria-label="Navegación principal móvil"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-borde bg-papel/96 pb-safe shadow-[0_-8px_30px_-22px_rgba(28,25,23,0.45)] backdrop-blur-md md:hidden"
+      className="isla-flotante fixed inset-x-4 z-50 md:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5 items-end">
-        {ITEMS.slice(0, 2).map(({ href, etiqueta, Icono }) => {
-          const activo = pathname === href || (href === RUTAS.perdidos && pathname === RUTAS.encontrados);
-          return (
-            <li key={href}>
-              <NavItem href={href} etiqueta={etiqueta} Icono={Icono} activo={activo} />
-            </li>
-          );
-        })}
+      <ul className="borde-luz relative mx-auto grid max-w-md grid-cols-5 items-center rounded-[1.75rem] border border-borde-fuerte bg-cristal-fuerte px-1.5 py-1.5 shadow-[0_16px_40px_-16px_var(--gw-sombra-fuerte)] backdrop-blur-xl">
+        {ITEMS.slice(0, 2).map(({ href, etiqueta, Icono }) => (
+          <li key={href}>
+            <NavItem
+              href={href}
+              etiqueta={etiqueta}
+              Icono={Icono}
+              activo={esActivo(href)}
+              reducirMovimiento={reducirMovimiento}
+            />
+          </li>
+        ))}
 
         <li className="flex justify-center">
-          <Link
-            href={RUTAS.publicar}
-            aria-label="Publicar una mascota"
-            aria-current={publicarActivo ? "page" : undefined}
-            className="-mt-5 flex size-14 flex-col items-center justify-center rounded-full border-4 border-arena bg-terracota text-white shadow-[0_8px_20px_-6px_rgba(232,93,63,0.75)] transition-colors hover:bg-terracota-oscuro active:scale-95"
-          >
-            <Plus className="size-6" strokeWidth={2.6} aria-hidden="true" />
-            <span className="sr-only">Publicar</span>
-          </Link>
+          <motion.div whileTap={reducirMovimiento ? undefined : { scale: 0.92 }}>
+            <Link
+              href={RUTAS.publicar}
+              aria-label="Publicar una mascota"
+              aria-current={publicarActivo ? "page" : undefined}
+              className="-mt-6 flex size-14 flex-col items-center justify-center rounded-full border-[3px] border-papel bg-terracota-cta text-on-terracota shadow-[0_10px_24px_-8px_var(--gw-terracota)] transition-colors hover:bg-terracota-hover"
+            >
+              <Plus className="size-6" strokeWidth={2.5} aria-hidden="true" />
+              <span className="sr-only">Publicar</span>
+            </Link>
+          </motion.div>
         </li>
 
-        {ITEMS.slice(2).map(({ href, etiqueta, Icono }) => {
-          const activo = pathname === href;
-          return (
-            <li key={href}>
-              <NavItem href={href} etiqueta={etiqueta} Icono={Icono} activo={activo} />
-            </li>
-          );
-        })}
+        {ITEMS.slice(2).map(({ href, etiqueta, Icono }) => (
+          <li key={href}>
+            <NavItem
+              href={href}
+              etiqueta={etiqueta}
+              Icono={Icono}
+              activo={esActivo(href)}
+              reducirMovimiento={reducirMovimiento}
+            />
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -61,28 +74,40 @@ function NavItem({
   etiqueta,
   Icono,
   activo,
+  reducirMovimiento,
 }: {
   href: string;
   etiqueta: string;
   Icono: typeof House;
   activo: boolean;
+  reducirMovimiento: boolean | null;
 }) {
   return (
     <Link
       href={href}
       aria-current={activo ? "page" : undefined}
-      className={`flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
-        activo ? "text-terracota-oscuro" : "text-tinta-suave hover:text-tinta"
+      className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10.5px] font-semibold transition-colors ${
+        activo ? "text-terracota-texto" : "text-tinta-suave hover:text-tinta"
       }`}
     >
-      <span
-        className={`flex size-8 items-center justify-center rounded-xl transition-colors ${
-          activo ? "bg-terracota-suave" : "bg-transparent"
-        }`}
-      >
-        <Icono className="size-5" strokeWidth={activo ? 2.3 : 1.9} aria-hidden="true" />
-      </span>
-      <span>{etiqueta}</span>
+      {activo ? (
+        <motion.span
+          layoutId="isla-activo"
+          aria-hidden="true"
+          className="absolute inset-0 rounded-2xl bg-terracota-suave"
+          transition={{
+            type: reducirMovimiento ? "tween" : "spring",
+            duration: reducirMovimiento ? 0 : 0.35,
+            bounce: 0.15,
+          }}
+        />
+      ) : null}
+      <Icono
+        className="relative size-5"
+        strokeWidth={activo ? 2.3 : 1.85}
+        aria-hidden="true"
+      />
+      <span className="relative">{etiqueta}</span>
     </Link>
   );
 }

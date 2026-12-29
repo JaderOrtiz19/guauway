@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { MAPA_CENTRO, MAPA_ZOOM, PALETA } from "@/lib/constants";
+import { useTheme } from "next-themes";
+import { MAPA_CENTRO, MAPA_ZOOM, PALETA, PALETA_OSCURA, TILES_OSM } from "@/lib/constants";
 import type { PuntoMapa } from "@/types/domain";
 
 interface LeafletMapProps {
@@ -21,21 +22,23 @@ interface LeafletMapProps {
 
 function iconoPin({
   color,
+  ink,
   glifo,
   activo = false,
   urgente = false,
 }: {
   color: string;
+  ink: string;
   glifo: "paw" | "heart" | "pin";
   activo?: boolean;
   urgente?: boolean;
 }): L.DivIcon {
   const svg =
     glifo === "heart"
-      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>`
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>`
       : glifo === "paw"
-        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="1.6"/><circle cx="18" cy="8" r="1.6"/><circle cx="20" cy="16" r="1.6"/><path d="M9 10a5 5 0 0 1 7.4 4.4c0 2.5-2.1 4.6-4.6 4.6-1.3 0-2.3-.5-3.3-.5s-2 .5-3.3.5A4.5 4.5 0 0 1 2.5 14c0-2.2 1.7-4 3.8-4 1.1 0 2 .5 2.7 0Z"/></svg>`
-        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="1.6"/><circle cx="18" cy="8" r="1.6"/><circle cx="20" cy="16" r="1.6"/><path d="M9 10a5 5 0 0 1 7.4 4.4c0 2.5-2.1 4.6-4.6 4.6-1.3 0-2.3-.5-3.3-.5s-2 .5-3.3.5A4.5 4.5 0 0 1 2.5 14c0-2.2 1.7-4 3.8-4 1.1 0 2 .5 2.7 0Z"/></svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
 
   return L.divIcon({
     className: `guauway-pin${activo ? " guauway-pin--activo" : ""}${urgente ? " guauway-pin--urgente" : ""}`,
@@ -43,6 +46,13 @@ function iconoPin({
     iconSize: [42, 42],
     iconAnchor: [21, 21],
   });
+}
+
+function colorPin(punto: PuntoMapa, oscuro: boolean): string {
+  if (punto.resuelta) return oscuro ? "#7C746C" : "#8C8479";
+  if (punto.urgente) return oscuro ? PALETA_OSCURA.ambar : PALETA.ambar;
+  if (punto.estado === "encontrada") return oscuro ? PALETA_OSCURA.bosque : PALETA.bosque;
+  return oscuro ? PALETA_OSCURA.terracota : PALETA.terracota;
 }
 
 export default function LeafletMap({
@@ -56,6 +66,8 @@ export default function LeafletMap({
   className = "h-[60vh] min-h-80",
   scrollWheelZoom = false,
 }: LeafletMapProps) {
+  const { resolvedTheme } = useTheme();
+  const oscuro = resolvedTheme === "dark";
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const capaMarcadores = useRef<L.LayerGroup | null>(null);
@@ -78,8 +90,8 @@ export default function LeafletMap({
       zoomControl: false,
     });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    L.tileLayer(TILES_OSM.url, {
+      attribution: TILES_OSM.attribution,
       maxZoom: 19,
     }).addTo(instancia);
 
@@ -119,17 +131,11 @@ export default function LeafletMap({
 
     for (const punto of puntos) {
       const esSeleccionado = punto.id != null && punto.id === puntoSeleccionadoId;
-      const color = punto.resuelta
-        ? "#8C8479"
-        : punto.urgente
-          ? PALETA.ambar
-          : punto.estado === "encontrada"
-            ? PALETA.bosque
-            : PALETA.terracota;
 
       const marcador = L.marker([punto.lat, punto.lng], {
         icon: iconoPin({
-          color,
+          color: colorPin(punto, oscuro),
+          ink: oscuro ? "#11100F" : "#FFFFFF",
           glifo: punto.estado === "encontrada" ? "heart" : "paw",
           activo: esSeleccionado,
           urgente: punto.urgente && !punto.resuelta,
@@ -140,7 +146,7 @@ export default function LeafletMap({
       marcador.on("click", () => callbackPunto.current?.(punto));
       marcador.addTo(capa);
     }
-  }, [puntos, puntoSeleccionadoId]);
+  }, [puntos, puntoSeleccionadoId, oscuro]);
 
   useEffect(() => {
     const capa = capaSeleccion.current;
@@ -149,7 +155,12 @@ export default function LeafletMap({
     if (!punto) return;
 
     const marcador = L.marker([punto.lat, punto.lng], {
-      icon: iconoPin({ color: PALETA.terracota, glifo: "pin", activo: true }),
+      icon: iconoPin({
+        color: oscuro ? PALETA_OSCURA.terracota : PALETA.terracota,
+        ink: oscuro ? "#11100F" : "#FFFFFF",
+        glifo: "pin",
+        activo: true,
+      }),
       draggable: Boolean(onPointChange),
     });
 
@@ -161,12 +172,12 @@ export default function LeafletMap({
     }
 
     marcador.addTo(capa);
-  }, [punto, onPointChange]);
+  }, [punto, onPointChange, oscuro]);
 
   return (
     <div
       ref={contenedor}
-      className={`guauway-map w-full overflow-hidden rounded-2xl border border-borde bg-arena-oscuro ${className}`}
+      className={`guauway-map w-full overflow-hidden rounded-2xl border border-borde bg-superficie ${className}`}
       role="application"
       aria-label="Mapa de mascotas de GuauWay"
     />

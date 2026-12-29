@@ -176,7 +176,7 @@ export function ModalDetalle({
       role="presentation"
     >
       <div
-        className="absolute inset-0 bg-tinta/55 backdrop-blur-[3px]"
+        className="absolute inset-0 bg-scrim backdrop-blur-[3px]"
         onClick={cerrar}
         aria-hidden="true"
       />
@@ -339,7 +339,7 @@ export function ModalDetalle({
                 type="button"
                 onClick={cerrarReporte}
                 disabled={cerrando}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-bosque px-4 text-sm font-semibold text-white transition-colors hover:bg-bosque/90 disabled:opacity-60"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-bosque-cta px-4 text-sm font-semibold text-on-bosque transition-colors hover:bg-bosque-hover disabled:opacity-60"
               >
                 <Check className="size-4" aria-hidden="true" />
                 {cerrando ? "Cerrando…" : "Marcar como reunida"}

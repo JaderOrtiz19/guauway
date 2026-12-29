@@ -16,12 +16,12 @@ export function EstadoBadge({
   flotante = false,
 }: EstadoBadgeProps) {
   const base = flotante
-    ? "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold shadow-sm backdrop-blur-sm"
+    ? "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ring-1 ring-white/25 backdrop-blur-md"
     : "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold";
 
   if (resuelta) {
     return (
-      <span className={`${base} bg-bosque text-white`}>
+      <span className={`${base} bg-bosque-cta text-on-bosque`}>
         <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
         Reunida
       </span>
@@ -32,7 +32,9 @@ export function EstadoBadge({
     <>
       <span
         className={`${base} ${
-          estado === "perdida" ? "bg-terracota text-white" : "bg-bosque text-white"
+          estado === "perdida"
+            ? "bg-terracota-cta text-on-terracota"
+            : "bg-bosque-cta text-on-bosque"
         }`}
       >
         {estado === "perdida" ? (
@@ -43,7 +45,7 @@ export function EstadoBadge({
         {etiquetaEstado(estado)}
       </span>
       {urgente ? (
-        <span className={`${base} border border-ambar/30 bg-ambar text-white`}>
+        <span className={`${base} badge-pulso relative bg-ambar-cta text-on-ambar`}>
           <AlertTriangle className="size-3.5" strokeWidth={2.4} aria-hidden="true" />
           Urgente
         </span>

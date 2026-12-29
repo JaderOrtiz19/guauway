@@ -37,7 +37,7 @@ export const SERVICIOS_REFUGIO = [
   "Donaciones",
 ] as const;
 
-/** Sistema de diseño editorial cálido de GuauWay (fuente de verdad en AGENTS.md). */
+/** Sistema de diseño editorial cálido de GuauWay · Modo claro (fuente de verdad en AGENTS.md). */
 export const PALETA = {
   arena: "#FAF7F2",
   papel: "#FFFFFF",
@@ -45,13 +45,34 @@ export const PALETA = {
   tinta: "#1C1917",
   tintaSuave: "#6B625A",
   terracota: "#E85D3F",
-  terracotaOscuro: "#C4472C",
+  terracotaOscuro: "#A63A22",
   terracotaSuave: "#FCECE7",
   bosque: "#1E6B52",
   bosqueSuave: "#E6F2ED",
   ambar: "#D97706",
   ambarSuave: "#FDF3E3",
   arenaOscuro: "#F1EAE0",
+} as const;
+
+/** Sistema dual · Modo oscuro (carbón cálido de lujo). */
+export const PALETA_OSCURA = {
+  arena: "#11100F",
+  papel: "#1B1917",
+  superficie: "#24211E",
+  borde: "rgba(255,255,255,0.08)",
+  tinta: "#F5F2ED",
+  tintaSuave: "#B8AFA4",
+  terracota: "#FF6B4A",
+  terracotaTexto: "#FF967C",
+  bosque: "#34D399",
+  ambar: "#FBBF24",
+} as const;
+
+/** Proveedor único de tiles: OpenStreetMap, 100% gratuito y sin API key. */
+export const TILES_OSM = {
+  url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 } as const;
 
 export const RUTAS = {

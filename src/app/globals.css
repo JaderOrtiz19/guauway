@@ -1,38 +1,143 @@
 @import "tailwindcss";
 
-@theme {
-  /* Paleta editorial cálida de GuauWay */
-  --color-arena: #FAF7F2;
-  --color-papel: #FFFFFF;
-  --color-borde: #EAE4DC;
-  --color-tinta: #1C1917;
-  --color-tinta-suave: #6B625A;
-  --color-terracota: #E85D3F;
-  --color-terracota-oscuro: #C4472C;
-  --color-terracota-suave: #FCECE7;
-  --color-bosque: #1E6B52;
-  --color-bosque-suave: #E6F2ED;
-  --color-ambar: #D97706;
-  --color-ambar-suave: #FDF3E3;
-  --color-arena-oscuro: #F1EAE0;
+/* Tailwind v4: modo oscuro por clase (gestionado por next-themes sin FOUC). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Tokens semánticos · Modo claro: arena cálida ─────────────────────────── */
+:root {
+  color-scheme: light;
+
+  --gw-arena: #FAF7F2;
+  --gw-papel: #FFFFFF;
+  --gw-superficie: #F1EAE0;
+  --gw-borde: #EAE4DC;
+  --gw-borde-fuerte: #D6CBC0;
+
+  --gw-tinta: #1C1917;
+  --gw-tinta-suave: #6B625A;
+  --gw-placeholder: #8C8278;
+  --gw-foco: #A63A22;
+
+  --gw-terracota: #E85D3F;
+  --gw-terracota-cta: #C4472C;
+  --gw-terracota-hover: #A63A22;
+  --gw-terracota-texto: #A63A22;
+  --gw-terracota-suave: #FCECE7;
+  --gw-on-terracota: #FFFFFF;
+
+  --gw-bosque: #1E6B52;
+  --gw-bosque-cta: #1E6B52;
+  --gw-bosque-hover: #175540;
+  --gw-bosque-texto: #1E6B52;
+  --gw-bosque-suave: #E6F2ED;
+  --gw-on-bosque: #FFFFFF;
+
+  --gw-ambar: #D97706;
+  --gw-ambar-cta: #B45309;
+  --gw-ambar-texto: #B45309;
+  --gw-ambar-suave: #FDF3E3;
+  --gw-on-ambar: #FFFFFF;
+
+  --gw-cristal: rgba(255, 255, 255, 0.84);
+  --gw-cristal-fuerte: rgba(255, 255, 255, 0.94);
+  --gw-brillo: rgba(255, 255, 255, 0.75);
+  --gw-textura: rgba(28, 25, 23, 0.055);
+  --gw-sombra: rgba(28, 25, 23, 0.08);
+  --gw-sombra-fuerte: rgba(28, 25, 23, 0.22);
+  --gw-pin-borde: #FFFFFF;
+  --gw-scrim: rgba(28, 25, 23, 0.55);
+}
+
+/* ── Tokens semánticos · Modo oscuro: carbón cálido de lujo ───────────────── */
+.dark {
+  color-scheme: dark;
+
+  --gw-arena: #11100F;
+  --gw-papel: #1B1917;
+  --gw-superficie: #24211E;
+  --gw-borde: rgba(255, 255, 255, 0.08);
+  --gw-borde-fuerte: rgba(255, 255, 255, 0.16);
+
+  --gw-tinta: #F5F2ED;
+  --gw-tinta-suave: #B8AFA4;
+  --gw-placeholder: #9A9087;
+  --gw-foco: #FF967C;
+
+  --gw-terracota: #FF6B4A;
+  --gw-terracota-cta: #FF6B4A;
+  --gw-terracota-hover: #FF8668;
+  --gw-terracota-texto: #FF967C;
+  --gw-terracota-suave: rgba(255, 107, 74, 0.14);
+  --gw-on-terracota: #11100F;
+
+  --gw-bosque: #34D399;
+  --gw-bosque-cta: #34D399;
+  --gw-bosque-hover: #5EEAD4;
+  --gw-bosque-texto: #5EEAD4;
+  --gw-bosque-suave: rgba(52, 211, 153, 0.12);
+  --gw-on-bosque: #11100F;
+
+  --gw-ambar: #FBBF24;
+  --gw-ambar-cta: #FBBF24;
+  --gw-ambar-texto: #FCD34D;
+  --gw-ambar-suave: rgba(251, 191, 36, 0.12);
+  --gw-on-ambar: #11100F;
+
+  --gw-cristal: rgba(27, 25, 23, 0.82);
+  --gw-cristal-fuerte: rgba(36, 33, 30, 0.94);
+  --gw-brillo: rgba(255, 255, 255, 0.06);
+  --gw-textura: rgba(255, 255, 255, 0.05);
+  --gw-sombra: rgba(0, 0, 0, 0.4);
+  --gw-sombra-fuerte: rgba(0, 0, 0, 0.65);
+  --gw-pin-borde: #24211E;
+  --gw-scrim: rgba(0, 0, 0, 0.68);
+}
+
+/* Los utilitarios de Tailwind apuntan a variables en vivo: cambian de tema al instante. */
+@theme inline {
+  --color-arena: var(--gw-arena);
+  --color-papel: var(--gw-papel);
+  --color-superficie: var(--gw-superficie);
+  --color-arena-oscuro: var(--gw-superficie);
+  --color-borde: var(--gw-borde);
+  --color-borde-fuerte: var(--gw-borde-fuerte);
+  --color-tinta: var(--gw-tinta);
+  --color-tinta-suave: var(--gw-tinta-suave);
+  --color-terracota: var(--gw-terracota);
+  --color-terracota-cta: var(--gw-terracota-cta);
+  --color-terracota-hover: var(--gw-terracota-hover);
+  --color-terracota-oscuro: var(--gw-terracota-texto);
+  --color-terracota-texto: var(--gw-terracota-texto);
+  --color-terracota-suave: var(--gw-terracota-suave);
+  --color-on-terracota: var(--gw-on-terracota);
+  --color-bosque: var(--gw-bosque);
+  --color-bosque-cta: var(--gw-bosque-cta);
+  --color-bosque-hover: var(--gw-bosque-hover);
+  --color-bosque-texto: var(--gw-bosque-texto);
+  --color-bosque-suave: var(--gw-bosque-suave);
+  --color-on-bosque: var(--gw-on-bosque);
+  --color-ambar: var(--gw-ambar);
+  --color-ambar-cta: var(--gw-ambar-cta);
+  --color-ambar-texto: var(--gw-ambar-texto);
+  --color-ambar-suave: var(--gw-ambar-suave);
+  --color-on-ambar: var(--gw-on-ambar);
+  --color-cristal: var(--gw-cristal);
+  --color-cristal-fuerte: var(--gw-cristal-fuerte);
+  --color-scrim: var(--gw-scrim);
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
-:root {
-  color-scheme: light;
-}
-
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
-  background-color: var(--color-arena);
+  background-color: var(--gw-arena);
 }
 
 body {
-  background-color: var(--color-arena);
-  color: var(--color-tinta);
+  background-color: var(--gw-arena);
+  color: var(--gw-tinta);
   font-family: var(--font-sans);
   line-height: 1.5;
   overflow-x: hidden;
@@ -47,13 +152,13 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-terracota-oscuro);
+  outline: 2px solid var(--gw-foco);
   outline-offset: 2px;
 }
 
 ::selection {
-  background-color: var(--color-terracota-suave);
-  color: var(--color-tinta);
+  background-color: var(--gw-terracota-suave);
+  color: var(--gw-tinta);
 }
 
 .pb-safe {
@@ -70,36 +175,50 @@ textarea {
   text-wrap: balance;
 }
 
+/* Textura editorial sutil: trama de puntos que aporta profundidad sin ruido. */
+.textura-puntos {
+  background-image: radial-gradient(var(--gw-textura) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.textura-luz {
+  background-image: radial-gradient(circle at 82% 12%, var(--gw-terracota-suave), transparent 58%);
+}
+
+.borde-luz {
+  box-shadow: inset 0 1px 0 var(--gw-brillo);
+}
+
 .tarjeta {
-  background-color: var(--color-papel);
-  border: 1px solid var(--color-borde);
+  background-color: var(--gw-papel);
+  border: 1px solid var(--gw-borde);
   border-radius: 1.5rem;
-  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03), 0 8px 24px -20px rgba(28, 25, 23, 0.25);
+  box-shadow: 0 1px 2px var(--gw-sombra), 0 12px 28px -24px var(--gw-sombra-fuerte);
 }
 
 .campo {
   min-height: 2.75rem;
   width: 100%;
   border-radius: 0.875rem;
-  border: 1px solid var(--color-borde);
-  background-color: var(--color-papel);
+  border: 1px solid var(--gw-borde);
+  background-color: var(--gw-papel);
   padding: 0.625rem 0.875rem;
   font-size: 0.9375rem;
-  color: var(--color-tinta);
+  color: var(--gw-tinta);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .campo::placeholder {
-  color: #9A9087;
+  color: var(--gw-placeholder);
 }
 
 .campo:hover {
-  border-color: #D6CBC0;
+  border-color: var(--gw-borde-fuerte);
 }
 
 .campo:focus {
-  border-color: var(--color-terracota);
-  box-shadow: 0 0 0 3px var(--color-terracota-suave);
+  border-color: var(--gw-terracota);
+  box-shadow: 0 0 0 3px var(--gw-terracota-suave);
   outline: none;
 }
 
@@ -110,17 +229,17 @@ textarea {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 0.875rem;
-  background-color: var(--color-terracota);
+  background-color: var(--gw-terracota-cta);
   padding: 0.625rem 1.125rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--gw-on-terracota);
   transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .boton-primario:hover:not(:disabled) {
-  background-color: var(--color-terracota-oscuro);
-  box-shadow: 0 6px 18px -10px rgba(196, 71, 44, 0.7);
+  background-color: var(--gw-terracota-hover);
+  box-shadow: 0 8px 22px -12px var(--gw-terracota);
 }
 
 .boton-primario:active:not(:disabled) {
@@ -139,18 +258,18 @@ textarea {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 0.875rem;
-  border: 1px solid var(--color-borde);
-  background-color: var(--color-papel);
+  border: 1px solid var(--gw-borde);
+  background-color: var(--gw-papel);
   padding: 0.625rem 1.125rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--color-tinta);
+  color: var(--gw-tinta);
   transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
 .boton-secundario:hover:not(:disabled) {
-  border-color: #D6CBC0;
-  background-color: var(--color-arena-oscuro);
+  border-color: var(--gw-borde-fuerte);
+  background-color: var(--gw-superficie);
 }
 
 .boton-secundario:active:not(:disabled) {
@@ -162,7 +281,18 @@ textarea {
   cursor: not-allowed;
 }
 
-/* Leaflet: por debajo de la barra inferior fija y de los modales */
+/* Isla flotante inferior: respeta el safe-area sin dejar huecos incómodos. */
+.isla-flotante {
+  bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Leaflet: integración con el sistema dual y controles translúcidos ────── */
+/* Solo se invierten los tiles de OpenStreetMap: marcadores, popups, controles
+   y filtros flotantes viven en otros panes y conservan sus colores originales. */
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(85%);
+}
+
 .guauway-map,
 .guauway-map .leaflet-pane,
 .guauway-map .leaflet-control {
@@ -175,8 +305,40 @@ textarea {
 }
 
 .guauway-map .leaflet-container {
-  background-color: var(--color-arena-oscuro);
+  background-color: var(--gw-superficie);
   font-family: var(--font-sans);
+}
+
+.guauway-map .leaflet-control-zoom {
+  border: 1px solid var(--gw-borde) !important;
+  border-radius: 0.875rem !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -16px var(--gw-sombra-fuerte);
+}
+
+.guauway-map .leaflet-control-zoom a {
+  background-color: var(--gw-cristal-fuerte) !important;
+  color: var(--gw-tinta) !important;
+  border-bottom-color: var(--gw-borde) !important;
+  backdrop-filter: blur(10px);
+  transition: background-color 150ms ease;
+}
+
+.guauway-map .leaflet-control-zoom a:hover {
+  background-color: var(--gw-superficie) !important;
+}
+
+.guauway-map .leaflet-control-attribution {
+  background-color: var(--gw-cristal) !important;
+  color: var(--gw-tinta-suave) !important;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-top-left-radius: 0.625rem;
+  backdrop-filter: blur(8px);
+}
+
+.guauway-map .leaflet-control-attribution a {
+  color: var(--gw-terracota-texto) !important;
 }
 
 .guauway-pin {
@@ -191,9 +353,8 @@ textarea {
   width: 42px;
   height: 42px;
   border-radius: 9999px;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 6px 16px -4px rgba(28, 25, 23, 0.35);
-  color: #FFFFFF;
+  border: 3px solid var(--gw-pin-borde);
+  box-shadow: 0 6px 16px -4px var(--gw-sombra-fuerte);
   transition: transform 180ms ease;
 }
 
@@ -207,13 +368,13 @@ textarea {
 
 @keyframes guauway-pulso {
   0% {
-    box-shadow: 0 0 0 0 rgba(232, 93, 63, 0.5), 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+    box-shadow: 0 0 0 0 var(--gw-terracota-suave), 0 6px 16px -4px var(--gw-sombra-fuerte);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(232, 93, 63, 0), 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+    box-shadow: 0 0 0 12px transparent, 0 6px 16px -4px var(--gw-sombra-fuerte);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(232, 93, 63, 0), 0 6px 16px -4px rgba(28, 25, 23, 0.35);
+    box-shadow: 0 0 0 0 transparent, 0 6px 16px -4px var(--gw-sombra-fuerte);
   }
 }
 
@@ -230,6 +391,46 @@ textarea {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Indicador en vivo de comunidad. */
+.punto-vivo > span:first-child {
+  animation: guauway-vivo 2.2s ease-out infinite;
+}
+
+@keyframes guauway-vivo {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Pulso discreto en badges «Urgente» (se desactiva con prefers-reduced-motion). */
+.badge-pulso::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--gw-ambar);
+  animation: guauway-badge-pulso 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes guauway-badge-pulso {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
   }
 }
 

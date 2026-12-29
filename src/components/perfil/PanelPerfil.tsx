@@ -222,7 +222,7 @@ export function PanelPerfil({
             }}
             className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
               pestaña === id
-                ? "border-terracota bg-terracota text-white"
+                ? "border-terracota bg-terracota-cta text-on-terracota"
                 : "border-borde bg-papel text-tinta-suave hover:text-tinta"
             }`}
           >
@@ -314,7 +314,7 @@ export function PanelPerfil({
                           type="button"
                           disabled={accionId === mascota.id}
                           onClick={() => reunir(mascota.id)}
-                          className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-bosque px-3 text-xs font-semibold text-white transition-colors hover:bg-bosque/90 disabled:opacity-60"
+                          className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-bosque-cta px-3 text-xs font-semibold text-on-bosque transition-colors hover:bg-bosque-hover disabled:opacity-60"
                         >
                           <Check className="size-3.5" aria-hidden="true" />
                           Reunida
@@ -355,7 +355,7 @@ export function PanelPerfil({
               <article key={mensaje.id} className="tarjeta space-y-3 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-terracota-suave text-terracota">
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-terracota-suave text-terracota-texto">
                       <MessageCircle className="size-5" aria-hidden="true" />
                     </span>
                     <div>

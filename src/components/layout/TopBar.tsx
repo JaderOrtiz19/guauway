@@ -9,6 +9,7 @@ import { RUTAS } from "@/lib/constants";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { BotonCerrarSesion } from "@/components/ui/BotonCerrarSesion";
+import { SelectorTema } from "@/components/ui/SelectorTema";
 
 const ENLACES = [
   { href: RUTAS.inicio, etiqueta: "Inicio" },
@@ -42,8 +43,8 @@ export function TopBar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borde bg-arena/92 backdrop-blur-md pt-safe">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-borde bg-cristal pt-safe backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
         <BrandMark />
 
         <nav aria-label="Navegación principal" className="hidden items-center gap-1 md:flex">
@@ -57,7 +58,7 @@ export function TopBar() {
                 className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                   activo
                     ? "bg-terracota-suave text-terracota-oscuro"
-                    : "text-tinta-suave hover:bg-arena-oscuro hover:text-tinta"
+                    : "text-tinta-suave hover:bg-superficie hover:text-tinta"
                 }`}
               >
                 {etiqueta}
@@ -69,18 +70,20 @@ export function TopBar() {
         <div className="flex items-center gap-2">
           <Link
             href={RUTAS.publicar}
-            className="hidden min-h-11 items-center gap-2 rounded-xl bg-terracota px-4 text-sm font-semibold text-white transition-colors hover:bg-terracota-oscuro md:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-xl bg-terracota-cta px-4 text-sm font-semibold text-on-terracota transition-[background-color,box-shadow] hover:bg-terracota-hover md:inline-flex"
           >
             <CirclePlus className="size-4" aria-hidden="true" />
             Publicar reporte
           </Link>
+
+          <SelectorTema />
 
           {usuario ? (
             <div className="flex items-center gap-1.5">
               <Link
                 href={RUTAS.perfil}
                 aria-label="Ir a mi perfil"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-borde bg-papel px-2.5 text-sm font-semibold text-tinta transition-colors hover:bg-arena-oscuro"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-borde bg-papel px-2.5 text-sm font-semibold text-tinta transition-colors hover:border-borde-fuerte hover:bg-superficie"
               >
                 <span className="flex size-7 items-center justify-center rounded-full bg-terracota-suave text-terracota-oscuro">
                   <UserRound className="size-4" aria-hidden="true" />
@@ -89,14 +92,12 @@ export function TopBar() {
                   {usuario.user_metadata?.nombre || usuario.email?.split("@")[0]}
                 </span>
               </Link>
-              <BotonCerrarSesion
-                className="inline-flex size-11 items-center justify-center rounded-xl border border-borde bg-papel text-tinta-suave transition-colors hover:bg-arena-oscuro hover:text-tinta"
-              />
+              <BotonCerrarSesion className="inline-flex size-11 items-center justify-center rounded-xl border border-borde bg-papel text-tinta-suave transition-colors hover:border-borde-fuerte hover:bg-superficie hover:text-tinta" />
             </div>
           ) : (
             <Link
               href={RUTAS.login}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-borde bg-papel px-3 text-sm font-semibold text-tinta transition-colors hover:bg-arena-oscuro sm:px-4"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-borde bg-papel px-3 text-sm font-semibold text-tinta transition-colors hover:border-borde-fuerte hover:bg-superficie sm:px-4"
             >
               <LogIn className="size-4 text-terracota" aria-hidden="true" />
               <span className="hidden sm:inline">Iniciar sesión</span>

@@ -159,7 +159,9 @@ export function FormularioPublicar({ userId }: { userId: string }) {
                 >
                   <span
                     className={`flex size-9 items-center justify-center rounded-xl ${
-                      Perdida ? "bg-terracota text-white" : "bg-bosque text-white"
+                      Perdida
+                        ? "bg-terracota-cta text-on-terracota"
+                        : "bg-bosque-cta text-on-bosque"
                     }`}
                   >
                     {Perdida ? (
@@ -330,7 +332,7 @@ export function FormularioPublicar({ userId }: { userId: string }) {
               onClick={() => archivoRef.current?.click()}
               className="flex aspect-4/3 w-full flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-terracota/45 bg-arena px-4 text-center transition-colors hover:border-terracota hover:bg-terracota-suave/40"
             >
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-terracota-suave text-terracota">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-terracota-suave text-terracota-texto">
                 <Camera className="size-6" aria-hidden="true" />
               </span>
               <span className="text-sm font-semibold text-tinta">Añadir foto</span>

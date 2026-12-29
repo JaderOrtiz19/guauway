@@ -38,8 +38,18 @@ Plataforma de mascotas perdidas y encontradas, construida con **Next.js App Rout
   - Fondo arena `#FAF7F2`, tarjetas blancas `#FFFFFF` con borde `#EAE4DC`, tinta `#1C1917` y tinta suave `#6B625A`.
   - Terracota `#E85D3F` (CTAs y estado Perdida), verde bosque `#1E6B52` (Encontrada / Reunida), ámbar `#D97706` (Urgente).
   - Tipografía con `next/font/google`: **Fraunces** (`SOFT`, `WONK`) para títulos (`.text-display`) y **Plus Jakarta Sans** para interfaz.
-  - Primitivas reutilizables: `.tarjeta`, `.campo`, `.boton-primario`, `.boton-secundario`, `.pb-safe`, `.pt-safe`.
+  - Primitivas reutilizables: `.tarjeta`, `.campo`, `.boton-primario`, `.boton-secundario`, `.isla-flotante`, `.textura-puntos`, `.textura-luz`, `.borde-luz`, `.pb-safe`, `.pt-safe`.
   - Fotografía protagonista en tarjetas (4:3 / 4:5), badges flotantes, distancia y tiempo relativo, estados vacíos cuidados y micro-interacciones suaves (sin gradientes genéricos ni eyebrows en mayúsculas).
+
+## Sistema dual claro / oscuro (obligatorio)
+
+- **Fuente de verdad:** variables `--gw-*` en `:root` y `.dark` dentro de `src/app/globals.css`, expuestas a Tailwind v4 mediante `@theme inline` y `@custom-variant dark (&:where(.dark, .dark *));`. Cambiar un token actualiza todas las rutas sin reescribir clases.
+- **Gestión del tema:** `next-themes` en `ProveedorTema` (`attribute="class"`, `defaultTheme="system"`, `enableSystem`, `disableTransitionOnChange`, `storageKey="guauway-tema"`), `suppressHydrationWarning` en `<html>` y `<meta name="theme-color">` sincronizado por `SincronizarColorTema`. `SelectorTema` en la TopBar (escritorio y móvil) debe ser accesible y anunciar la acción.
+- **Paleta:** claro = arena `#FAF7F2`, papel `#FFFFFF`, superficie `#F1EAE0`, borde `#EAE4DC`, tinta `#1C1917`; oscuro = arena `#11100F`, papel `#1B1917`, superficie `#24211E`, borde `rgba(255,255,255,0.08)`, tinta `#F5F2ED`. Reflejar siempre cualquier cambio en `PALETA` / `PALETA_OSCURA` (`src/lib/constants.ts`).
+- **Nunca hardcodear colores en componentes.** Usar `bg-arena`, `bg-papel`, `bg-superficie`, `bg-cristal` / `bg-cristal-fuerte` (con `backdrop-blur-*`), `text-tinta`, `text-tinta-suave`, `border-borde` / `border-borde-fuerte` y `bg-scrim` para fondos de modales y degradados sobre fotografía.
+- **Contraste WCAG AA:** separar acento decorativo de botón/badge. Sobre fondos de acento usar siempre `bg-terracota-cta text-on-terracota`, `bg-bosque-cta text-on-bosque` o `bg-ambar-cta text-on-ambar`; para texto e iconos sobre superficies suaves usar `text-terracota-texto`, `text-bosque-texto` o `text-ambar-texto`. Prohibido `text-white` sobre acentos (falla en claro y oscuro). Mínimo 4.5:1 en texto y 3:1 en iconos y controles.
+- **Mapa:** `LeafletMap` usa únicamente tiles gratuitos de OpenStreetMap (`TILES_OSM`, sin API key, con atribución OSM). En modo oscuro solo se filtra `.dark .leaflet-tile-pane` en `globals.css`, de modo que marcadores, popups, controles y filtros flotantes conservan sus colores; los colores y el glifo de los pines salen de `PALETA` / `PALETA_OSCURA` según `useTheme()`. Controles flotantes translúcidos y navegación inferior como isla flotante en móvil.
+- **Movimiento:** `framer-motion` con `useReducedMotion()` en todas las animaciones; respetar `@media (prefers-reduced-motion: reduce)` en CSS. Nunca bloquear contenido detrás de animaciones de entrada.
 
 ## Datos, seguridad y almacenamiento (obligatorio)
 

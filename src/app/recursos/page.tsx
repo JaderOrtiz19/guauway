@@ -10,7 +10,7 @@ const GUNAS = [
     texto:
       "Publica un reporte con una foto reciente, describe señales distintivas y marca el punto exacto donde se escapó. Comparte el enlace con vecinos y refugios cercanos.",
     Icono: Heart,
-    fondo: "bg-terracota-suave text-terracota",
+    fondo: "bg-terracota-suave text-terracota-texto",
     href: RUTAS.publicar,
     accion: "Publicar un reporte",
   },
@@ -28,7 +28,7 @@ const GUNAS = [
     texto:
       "Nunca compartas contraseñas ni datos personales de terceros. Los mensajes pasan solo a quien publicó el reporte: tu teléfono y correo no se muestran públicamente.",
     Icono: ShieldCheck,
-    fondo: "bg-ambar-suave text-ambar",
+    fondo: "bg-ambar-suave text-ambar-texto",
     href: RUTAS.refugios,
     accion: "Ver refugios verificados",
   },

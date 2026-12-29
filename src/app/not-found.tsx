@@ -5,7 +5,7 @@ import { RUTAS } from "@/lib/constants";
 export default function NoEncontrada() {
   return (
     <div className="tarjeta mx-auto max-w-lg space-y-4 p-10 text-center">
-      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-terracota-suave text-terracota">
+      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-terracota-suave text-terracota-texto">
         <PawPrint className="size-7" aria-hidden="true" />
       </span>
       <h1 className="text-display text-2xl font-semibold text-tinta">Página no encontrada</h1>

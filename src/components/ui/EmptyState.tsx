@@ -15,7 +15,7 @@ export function EmptyState({ titulo, descripcion, accion }: EmptyStateProps) {
           className="absolute inset-0 rounded-full border border-dashed border-terracota/35"
           aria-hidden="true"
         />
-        <span className="flex size-14 items-center justify-center rounded-full bg-terracota-suave text-terracota">
+        <span className="flex size-14 items-center justify-center rounded-full bg-terracota-suave text-terracota-texto">
           <PawPrint className="size-7" strokeWidth={1.8} aria-hidden="true" />
         </span>
       </div>

@@ -138,7 +138,7 @@ export function DirectorioRefugios({ refugios }: { refugios: Refugio[] }) {
               onClick={() => setRadioKm(km)}
               className={`min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors ${
                 radioKm === km
-                  ? "bg-bosque text-white"
+                  ? "bg-bosque-cta text-on-bosque"
                   : "bg-arena text-tinta-suave hover:text-tinta"
               }`}
             >
@@ -303,7 +303,7 @@ function BotonServicio({
       onClick={onClick}
       className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${
         activo
-          ? "border-bosque bg-bosque text-white"
+          ? "border-bosque bg-bosque-cta text-on-bosque"
           : "border-borde bg-arena text-tinta-suave hover:text-tinta"
       }`}
     >

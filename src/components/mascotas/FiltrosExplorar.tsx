@@ -134,7 +134,7 @@ function Chip({
   checked: boolean;
 }) {
   return (
-    <label className="inline-flex min-h-10 cursor-pointer items-center rounded-full border border-borde bg-arena px-4 text-sm font-medium text-tinta-suave transition-colors has-[:checked]:border-terracota has-[:checked]:bg-terracota has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terracota-oscuro">
+    <label className="inline-flex min-h-10 cursor-pointer items-center rounded-full border border-borde bg-arena px-4 text-sm font-medium text-tinta-suave transition-colors has-[:checked]:border-terracota has-[:checked]:bg-terracota-cta has-[:checked]:text-on-terracota has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terracota-texto">
       <input
         type="radio"
         name={name}
