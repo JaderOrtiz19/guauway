@@ -24,9 +24,44 @@ import { crearClienteNavegador } from "@/lib/supabase/client";
 type Modo = "ingresar" | "registro" | "recuperar" | "nueva-clave";
 
 function destinoSeguro(valor: string | null): string {
-  if (!valor || !valor.startsWith("/") || valor.startsWith("//")) return RUTAS.perfil;
+  if (!valor || !valor.startsWith("/") || valor.startsWith("//") || valor.includes("\\")) {
+    return RUTAS.perfil;
+  }
   return valor;
 }
+
+const MENSAJES_ERROR_AUTH: Record<string, string> = {
+  "sin-codigo": "No recibimos la confirmación de acceso. Intenta iniciar sesión de nuevo.",
+  sesion: "No pudimos completar el inicio de sesión. Inténtalo otra vez.",
+};
+
+/** Logotipo oficial de Google (colores originales, sin modificar). */
+const LOGO_GOOGLE = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    className="size-5 shrink-0"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      fill="#4285F4"
+      d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.28 1.49-1.14 2.75-2.42 3.6v2.99h3.92c2.29-2.11 3.55-5.22 3.55-8.83z"
+    />
+    <path
+      fill="#34A853"
+      d="M12 24c3.24 0 5.95-1.08 7.93-2.9l-3.92-2.99c-1.08.73-2.46 1.16-4.01 1.16-3.08 0-5.69-2.08-6.62-4.87H1.34v3.08C3.31 21.3 7.31 24 12 24z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M5.38 14.4a7.2 7.2 0 0 1 0-4.8V6.52H1.34a12 12 0 0 0 0 10.96l4.04-3.08z"
+    />
+    <path
+      fill="#EA4335"
+      d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0 7.31 0 3.31 2.7 1.34 6.52l4.04 3.08C6.31 6.81 8.92 4.73 12 4.73z"
+    />
+  </svg>
+);
 
 export function FormularioAuth() {
   const router = useRouter();
@@ -35,7 +70,9 @@ export function FormularioAuth() {
     searchParams.get("recuperar") === "1" ? "nueva-clave" : "ingresar",
   );
   const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    () => MENSAJES_ERROR_AUTH[searchParams.get("error") ?? ""] ?? null,
+  );
   const [aviso, setAviso] = useState<string | null>(null);
 
   const nombre = searchParams.get("nombre");
@@ -45,6 +82,26 @@ export function FormularioAuth() {
     setModo(siguiente);
     setError(null);
     setAviso(null);
+  }
+
+  async function continuarConGoogle() {
+    setError(null);
+    setAviso(null);
+    setCargando(true);
+
+    const { error: fallo } = await crearClienteNavegador().auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback${
+          next !== RUTAS.perfil ? `?next=${encodeURIComponent(next)}` : ""
+        }`,
+      },
+    });
+
+    if (fallo) {
+      setCargando(false);
+      setError(fallo.message);
+    }
   }
 
   async function ingresar(evento: React.FormEvent<HTMLFormElement>) {
@@ -262,6 +319,25 @@ export function FormularioAuth() {
         </p>
       ) : null}
 
+      {modo === "ingresar" || modo === "registro" ? (
+        <div className="space-y-4">
+          <button
+            type="button"
+            onClick={continuarConGoogle}
+            disabled={cargando}
+            className="boton-secundario relative min-h-12 w-full"
+          >
+            <span className="absolute left-4 flex items-center">{LOGO_GOOGLE}</span>
+            {cargando ? "Abriendo Google…" : "Continuar con Google"}
+          </button>
+          <div className="flex items-center gap-3 text-xs text-tinta-suave">
+            <span className="h-px flex-1 bg-borde" aria-hidden="true" />
+            <span>o con tu correo</span>
+            <span className="h-px flex-1 bg-borde" aria-hidden="true" />
+          </div>
+        </div>
+      ) : null}
+
       {modo === "ingresar" ? (
         <form onSubmit={ingresar} className="space-y-4">
           <div>
@@ -447,15 +523,24 @@ export function FormularioAuth() {
         </form>
       ) : null}
 
-      <p className="flex items-center justify-center gap-1.5 border-t border-borde pt-4 text-xs text-tinta-suave">
-        <Link
-          href={RUTAS.inicio}
-          className="inline-flex items-center gap-1 font-semibold text-terracota-oscuro hover:underline"
-        >
-          Volver al inicio
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
-      </p>
+      <div className="space-y-2 border-t border-borde pt-4 text-xs text-tinta-suave">
+        <p className="text-center">
+          Al continuar aceptas nuestra{" "}
+          <Link href={RUTAS.privacidad} className="font-semibold text-terracota-oscuro hover:underline">
+            política de privacidad
+          </Link>
+          .
+        </p>
+        <p className="flex items-center justify-center">
+          <Link
+            href={RUTAS.inicio}
+            className="inline-flex items-center gap-1 font-semibold text-terracota-oscuro hover:underline"
+          >
+            Volver al inicio
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

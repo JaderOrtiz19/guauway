@@ -33,6 +33,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link href={RUTAS.publicar} className="transition-colors hover:text-terracota-oscuro">
               Publicar reporte
             </Link>
+            <Link href={RUTAS.privacidad} className="transition-colors hover:text-terracota-oscuro">
+              Privacidad
+            </Link>
           </nav>
         </div>
       </footer>

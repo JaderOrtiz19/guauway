@@ -63,5 +63,6 @@ export const RUTAS = {
   perfil: "/perfil",
   refugios: "/refugios",
   recursos: "/recursos",
+  privacidad: "/privacidad",
   login: "/login",
 } as const;
